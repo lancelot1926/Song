@@ -1,0 +1,151 @@
+/* ========== Sakura Theme & Base ========== */
+:root {
+  /* Sakura-inspired palette */
+  --page-bg-1: #ffeaf3;
+  --page-bg-2: #ffd6e8;
+  --page-bg-3: #ffeef7;
+
+  --card-bg: rgba(255, 255, 255, 0.65);
+  --card-border: rgba(255, 128, 171, 0.35);
+
+  --text: #3a2a32;
+
+  --badge-bg: rgba(255, 255, 255, 0.6);
+  --badge-border: rgba(255, 128, 171, 0.4);
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  background:
+    radial-gradient(1200px 700px at 50% 10%, var(--page-bg-1) 0%, var(--page-bg-2) 60%, var(--page-bg-3) 100%);
+  color: var(--text);
+  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Apple Color Emoji","Segoe UI Emoji";
+}
+
+/* ========== Layout ========== */
+.main {
+  min-height: 100dvh;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+}
+
+.stage {
+  width: min(1000px, 94vw);
+  min-height: 560px;              /* bigger canvas */
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: 24px;
+  padding: 28px;
+  padding-bottom: 88px;           /* room for infobar */
+  display: grid;
+  place-items: center;
+  position: relative;
+  overflow: hidden;
+  backdrop-filter: blur(6px) saturate(1.1);
+  box-shadow:
+    0 10px 30px rgba(255, 128, 171, 0.15),
+    inset 0 0 0 1px rgba(255,255,255,0.4);
+}
+
+/* Titles */
+h1 {
+  margin: 0 0 8px 0;
+  font-size: clamp(22px, 3.4vw, 36px);
+  letter-spacing: 0.6px;
+  text-align: center;
+}
+.sub {
+  margin: 0 0 18px 0;
+  opacity: 0.85;
+  text-align: center;
+}
+
+/* ========== Image Area (crossfade) ========== */
+.images {
+  position: relative;             /* stack two layers for crossfade */
+  display: grid;
+  place-items: center;
+  width: 100%;
+  min-height: 340px;
+}
+
+.images .layer {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  opacity: 0;
+  transition: opacity 320ms ease; /* crossfade duration */
+  pointer-events: none;           /* disabled when hidden */
+}
+
+.images .layer.visible {
+  opacity: 1;
+  pointer-events: auto;           /* clicks go to visible layer */
+}
+
+/* One image sizing */
+.images img.one {
+  width: clamp(280px, 58vw, 720px);     /* larger default width */
+  max-height: min(62vh, 620px);         /* respect viewport height */
+  height: auto;
+  object-fit: contain;
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-drag: none;
+  filter: drop-shadow(0 12px 18px rgba(215, 90, 135, 0.22));
+  transition: transform 120ms ease;
+}
+.images img.one:active {
+  transform: scale(0.985);
+}
+
+/* ========== Wiggle Animation ========== */
+/* Supports CSS vars: --dx, --dy, --rot, and --scale (default 1) */
+@keyframes floatWiggle {
+  0%   { transform: translate(0,0) rotate(0deg) scale(var(--scale, 1)); }
+  50%  { transform: translate(var(--dx, 4px), var(--dy, 3px)) rotate(var(--rot, 1.2deg)) scale(var(--scale, 1)); }
+  100% { transform: translate(0,0) rotate(0deg) scale(var(--scale, 1)); }
+}
+.wiggle {
+  animation-name: floatWiggle;
+  animation-iteration-count: infinite;
+  animation-timing-function: ease-in-out;
+  will-change: transform, opacity, filter;
+}
+
+/* ========== Infobar ========== */
+.infobar {
+  position: absolute;
+  bottom: 10px;
+  left: 14px;
+  right: 14px;
+  font-size: 14px;
+  letter-spacing: 0.2px;
+  opacity: 0.95;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: space-between;
+}
+.badge {
+  padding: 6px 10px;
+  border-radius: 999px;
+  background: var(--badge-bg);
+  border: 1px solid var(--badge-border);
+  backdrop-filter: blur(4px);
+}
+
+/* ========== Responsive Tweaks ========== */
+@media (max-width: 480px) {
+  .stage { min-height: 520px; }
+  .images img.one {
+    width: min(86vw, 420px);
+    max-height: 58vh;
+  }
+}
